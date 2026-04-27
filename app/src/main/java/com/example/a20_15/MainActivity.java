@@ -1,6 +1,8 @@
 package com.example.a20_15;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -38,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            double gst = total * 0.18;      // 18% GST
+            double gst = total * 0.18;
             double finalAmount = total + gst;
 
             String bill =
@@ -46,7 +48,10 @@ public class MainActivity extends AppCompatActivity {
                             "GST (18%): ₹" + String.format("%.2f", gst) + "\n" +
                             "Final Amount: ₹" + String.format("%.2f", finalAmount);
 
-            textBill.setText(bill);
+            // 🔥 SEND DATA TO SECOND ACTIVITY
+            Intent intent = new Intent(MainActivity.this, MainActivity2.class);
+            intent.putExtra("bill_details", bill);
+            startActivity(intent);
         });
     }
 }
